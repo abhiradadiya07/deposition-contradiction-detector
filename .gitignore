@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.env*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+# Written by `next dev` each time it starts
+AGENTS.md
+
+# Working files, kept locally
+ASSIGNMENT.md
+ANSWER_KEY.md
+drafts/
+scripts/
+tests/
+vitest.config.ts
