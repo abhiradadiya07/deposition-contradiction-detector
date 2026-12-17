@@ -7,14 +7,27 @@ const DAY = 24 * 60;
 /** How far a stated time could reasonably be off, in minutes. */
 export const ALLOWANCE = { exact: 5, plain: 15, vague: 30 } as const;
 
+/**
+ * Minutes after midnight. Claude is asked for "22:30", but it might not keep to that,
+ * so "22:30:00", "10:30 PM" and "10 p.m." are read too. Null for anything else.
+ */
 function minutes(clock: string): number | null {
-  const match = /^(\d{1,2}):(\d{2})$/.exec(clock.trim());
+  const match = /^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(?:([ap])\.?m\.?)?$/i.exec(clock.trim());
   if (!match) return null;
   const hours = Number(match[1]);
-  const mins = Number(match[2]);
-  if (hours > 24 || mins > 59) return null;
+  const mins = Number(match[2] ?? 0);
+  const half = match[3]?.toLowerCase();
+  if (mins > 59) return null;
+  if (half) {
+    if (hours < 1 || hours > 12) return null;
+    return ((hours % 12) + (half === "p" ? 12 : 0)) * 60 + mins;
+  }
+  // "9" alone could be morning or evening.
+  if (match[2] === undefined || hours > 24) return null;
   return (hours * 60 + mins) % DAY;
 }
+
+export const canReadTime = (time: ClockTime) => minutes(time.from) !== null && minutes(time.to) !== null;
 
 export interface TimeCheck {
   /** Minutes between the closest points of the two times. */

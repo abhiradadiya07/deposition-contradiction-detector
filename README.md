@@ -88,7 +88,7 @@ Claude is never asked for a number. It returns labels and quotes, and a hedge co
 **About what counts as a conflict**
 - Not remembering something isn't denying it.
 - A place and the area around it are different places.
-- Spoken times are imprecise, so each gets some leeway: 5 minutes for "8:05", 15 for "at 8" and 30 for "around 8". "Around 9" and "around 10" are therefore not a conflict.
+- Spoken times are imprecise, so each gets some leeway: 5 minutes for "8:05", 15 for "at 8" and 30 for "around 8". "Around 9" and "around 10" are therefore not a conflict. If a time can't be read, it isn't compared, and the app says which question to check.
 - Two vague times that still conflict are inferential, and two firm ones are direct.
 - If two statements fit together only because the witness did something people normally can't or mustn't do, the lawyer should see them. An example is driving without ever having had a license.
 

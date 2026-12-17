@@ -1,6 +1,7 @@
 import { classify } from "./classify";
 import { locateQuote } from "./quotes";
 import { scoreFinding } from "./score";
+import { canReadTime } from "./time";
 import { splitPair } from "./transcript";
 import type { Analysis, ComparisonReading, Deposition, Fact, FactReading, Finding, MatchReading, Progress, Transcript, Turn } from "./types";
 
@@ -53,6 +54,8 @@ async function inParallel<T, R>(items: T[], run: (item: T) => Promise<R>, onDone
 export function checkFacts(readings: FactReading[], transcript: Transcript, prefix: string) {
   const facts: Fact[] = [];
   let rejected = 0;
+  /** Questions whose clock time came back in a form we can't read. */
+  const unreadTimes = new Set<number>();
   for (const reading of readings) {
     const turn = transcript.turns.find(({ number }) => number === reading.turn);
     const place = turn && locateQuote(reading.quote, turn.answer);
@@ -62,9 +65,11 @@ export function checkFacts(readings: FactReading[], transcript: Transcript, pref
     }
     // Show the transcript's own characters, never Claude's copy of them.
     const quote = turn.answer.slice(place.start, place.end);
-    facts.push({ ...reading, ...place, quote, id: `${prefix}${facts.length + 1}` });
+    const time = reading.time && canReadTime(reading.time) ? reading.time : null;
+    if (reading.time && !time) unreadTimes.add(turn.number);
+    facts.push({ ...reading, ...place, quote, time, id: `${prefix}${facts.length + 1}` });
   }
-  return { facts, rejected };
+  return { facts, rejected, unreadTimes: [...unreadTimes] };
 }
 
 /**
@@ -204,6 +209,13 @@ export async function analyze(
   if (witnessA && witnessB && witnessA.toLowerCase() !== witnessB.toLowerCase()) {
     warnings.push(
       `These look like different witnesses: ${witnessA} and ${witnessB}. This tool compares one witness with their own earlier testimony.`,
+    );
+  }
+
+  for (const [side, { unreadTimes }] of [a, b].entries()) {
+    if (unreadTimes.length === 0) continue;
+    warnings.push(
+      `A clock time in “${transcripts[side]!.label}” couldn’t be read, so it wasn’t compared. Check ${unreadTimes.length === 1 ? "question" : "questions"} ${unreadTimes.join(", ")} yourself.`,
     );
   }
 
