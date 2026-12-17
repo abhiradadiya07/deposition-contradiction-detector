@@ -83,7 +83,7 @@ export function Intake(props: Props) {
           ? "Transcripts are sent to Anthropic’s Claude to be read. This app doesn’t store them."
           : needsKey
             ? "Analysing your own transcripts needs a Claude API key. Add ANTHROPIC_API_KEY to .env.local and restart the app."
-            : "This is a sample case. No API key is set, so it uses a saved reading and nothing is sent anywhere."}
+            : "This is a sample case. It uses a saved reading, so nothing is sent anywhere."}
       </p>
     </main>
   );

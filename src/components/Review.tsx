@@ -181,8 +181,8 @@ export function Review({ analysis, reading, onRead, onBackToList, onChangeTransc
           <footer className="list-foot">
             {analysis.source === "saved" && (
               <p>
-                <b>Sample case.</b> No API key is set, so the facts come from a saved reading written by hand. The quote
-                checks, types and scores are worked out live.
+                <b>Sample case.</b> The facts come from a saved reading written by hand. The quote checks, types and
+                scores are worked out live.
               </p>
             )}
             <p>

@@ -125,9 +125,9 @@ Claude is never asked for a number. It returns labels and quotes, and a hedge co
 
 ## Limits
 
-- **The prompts haven't been measured on Claude yet.** During development they were tried on Google's Gemini models, on 15 pairs of statements written for testing. Gemini 3.5 Flash labelled 14 correctly and 3.6 Flash 13. The misses were about clock times, which the code decides by arithmetic. One prompt had been reworded after an earlier run got a pair wrong, so this isn't an independent test.
+- **The prompts have been tested on a small set so far.** They were tried on Google's Gemini models, on 15 pairs of statements written for testing. Running the same test on Claude, then on real cases, is the next step. Gemini 3.5 Flash labelled 14 correctly and 3.6 Flash 13. The misses were about clock times, which the code decides by arithmetic. One prompt had been reworded after an earlier run got a pair wrong, so this isn't an independent test.
 - The full sample was only completed on the smaller Flash-Lite models. They found the main conflicts, but one run showed a wrong quote and listed a conflict twice.
 - The quote check proves the words are in the transcript. It can't prove they are the best words for that fact, so read both quotes before relying on a finding.
-- Without a key, the sample uses facts written by hand, not a live reading. The app says so on screen.
+- The sample case comes with a saved reading written by hand, so it works with no setup. The app says so on screen.
 - A conflict is missed if Claude doesn't list one of the facts, or doesn't pick the pair in a long case.
 - Each transcript can be up to 800,000 characters, or about 400 pages.
