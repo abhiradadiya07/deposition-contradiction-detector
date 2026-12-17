@@ -102,7 +102,7 @@ Claude is never asked for a number. It returns labels and quotes, and a hedge co
 
 | Approach | Why not |
 |---|---|
-| **One prompt that does everything**, as in the original app | The score was the model's own guess, nothing checked the quotes, and all three types looked the same. |
+| **One prompt that does everything**, as in the original app | The severity was the model's own guess, nothing checked the quotes, and false positives sat in the same list as real contradictions. |
 | **Asking the model for numbers and weighting them in code** | The arithmetic is ours, but the score still comes from the model. Labels with fixed points can be explained. |
 | **Matching facts in code**, by shared words, people and times | We built this first. It missed conflicts that share no words, such as "never had a driver's license" / "drove to the store", and skipped 54 of the sample's 99 pairs. |
 | **Matching with embeddings** | They measure whether two statements are about the same topic, not whether they conflict, so Claude would still have to compare. They might rank "home all evening" / "waved in the parking lot" too low, though we didn't test this. They also need a second service or a model download. They could be added later beside Claude, only to add pairs. |
